@@ -1,27 +1,25 @@
-# UserDashboard
+# Angular Quiz Dashboard
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.1.4.
+A quiz application with a dynamic user dashboard, built to practise component composition, data binding and Angular Material at scale.
 
-## Development server
+## Stack
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- Angular 16.1
+- Angular Material and the CDK for the UI shell, tables and dialogs
+- RxJS for the quiz state and the dashboard aggregates
+- TypeScript with strict typing across the models
 
-## Code scaffolding
+## Run it locally
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+```bash
+npm install
+npm start        # ng serve, http://localhost:4200
+npm run build    # production bundle
+npm test         # unit tests
+```
 
-## Build
+This is a front-end-only project: the quiz data lives in the app rather than behind an API.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## What is notable
 
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+The dashboard is composed from small presentational components that take data as inputs, so the aggregates can be changed without touching the layout. Material's CDK is used directly for the interactive pieces instead of being wrapped in one-off components.
